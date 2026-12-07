@@ -2,7 +2,7 @@
 
 > AI-powered RAG system to help engineering students prepare for campus placements using semantic search and LLM-generated answers.
 
-![RAG Pipeline](https://img.shields.io/badge/RAG-Pipeline-blue) ![Endee](https://img.shields.io/badge/Vector_DB-Endee-green) ![Groq](https://img.shields.io/badge/LLM-Groq_LLaMA3-orange) ![FastAPI](https://img.shields.io/badge/Backend-FastAPI-teal)
+![RAG Pipeline](https://img.shields.io/badge/RAG-Pipeline-blue) ![Endee](https://img.shields.io/badge/Vector_DB-Endee-green) ![Gemini](https://img.shields.io/badge/LLM-Google_Gemini-orange) ![FastAPI](https://img.shields.io/badge/Backend-FastAPI-teal)
 
 ---
 
@@ -43,7 +43,7 @@ searches top-K similar chunks
 Retrieved Context Chunks
 │
 ▼
-Groq LLaMA 3.1 (LLM)
+Google Gemini (LLM)
 generates final answer
 │
 ▼
@@ -58,7 +58,7 @@ Answer + Sources → Student
 |---|---|
 | Vector Database | **Endee** (Docker, HNSW index) |
 | Embeddings | SentenceTransformers `all-MiniLM-L6-v2` |
-| LLM | Groq `llama-3.1-8b-instant` |
+| LLM | Google Gemini `gemini-2.5-flash` |
 | Backend | FastAPI + Python |
 | Frontend | Vanilla HTML, CSS, JavaScript |
 | Deployment | Docker + Uvicorn |
@@ -105,7 +105,7 @@ results = index.query(
 ### Prerequisites
 - Python 3.8+
 - Docker Desktop
-- Groq API key (free at [console.groq.com](https://console.groq.com))
+- Gemini API key (free at [aistudio.google.com](https://aistudio.google.com/apikey))
 
 ### Step 1 — Clone the repo
 ```bash
@@ -130,8 +130,8 @@ pip install -r requirements.txt
 ### Step 4 — Configure environment
 Create `.env` file:
 ```env
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=llama-3.1-8b-instant
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-2.5-flash
 MODEL_NAME=all-MiniLM-L6-v2
 ENDEE_MODE=local
 ```
@@ -165,7 +165,7 @@ campus-placement-copilot/
 ├── app.py                   # FastAPI entry point
 ├── backend/
 │   ├── ingest.py            # Data ingestion + Endee / local vector upsert
-│   └── search.py            # Semantic search + Groq LLM
+│   └── search.py            # Semantic search + Gemini LLM
 ├── frontend/
 │   ├── index.html           # UI
 │   ├── script.js            # API calls
@@ -186,7 +186,7 @@ campus-placement-copilot/
 
 - ✅ Semantic search powered by Endee HNSW vector index
 - ✅ RAG pipeline — retrieve then generate
-- ✅ Groq LLaMA 3.1 for fast, accurate answers
+- ✅ Google Gemini for fast, accurate answers
 - ✅ Source citations with every answer
 - ✅ Coverage: TCS, Infosys, Wipro, Cognizant, and more
 
@@ -196,5 +196,5 @@ campus-placement-copilot/
 
 - [Endee Vector DB](https://github.com/endee-io/endee)
 - [Endee Documentation](https://docs.endee.io)
-- [Groq API](https://console.groq.com)
+- [Google Gemini API](https://ai.google.dev)
 - [SentenceTransformers](https://www.sbert.net)
