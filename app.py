@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -10,9 +10,9 @@ import traceback
 from dotenv import load_dotenv
 
 from backend.search import StructuredSolution, search_documents, ask_question
-from backend.ingest import ingest_data
 
 load_dotenv()
+DEBUG_MODE = os.getenv("DEBUG", "False").lower() == "true"
 
 app = FastAPI(title="Campus Placement Copilot", version="1.0.0")
 
@@ -81,11 +81,10 @@ async def search(request: SearchRequest):
         print(traceback.format_exc())
         print("=" * 80)
         
-        # Return error JSON during development
-        return JSONResponse(
-            status_code=500,
-            content={"error": str(e), "detail": traceback.format_exc()}
-        )
+        content = {"error": str(e)} if DEBUG_MODE else {"error": "Internal server error"}
+        if DEBUG_MODE:
+            content["detail"] = traceback.format_exc()
+        return JSONResponse(status_code=500, content=content)
 
 @app.post("/ask", response_model=AskResponse)
 async def ask(request: AskRequest):
@@ -104,11 +103,10 @@ async def ask(request: AskRequest):
         print(traceback.format_exc())
         print("=" * 80)
         
-        # Return error JSON during development
-        return JSONResponse(
-            status_code=500,
-            content={"error": str(e), "detail": traceback.format_exc()}
-        )
+        content = {"error": str(e)} if DEBUG_MODE else {"error": "Internal server error"}
+        if DEBUG_MODE:
+            content["detail"] = traceback.format_exc()
+        return JSONResponse(status_code=500, content=content)
 
 frontend_dir = Path(__file__).resolve().parent / "frontend"
 if frontend_dir.exists():

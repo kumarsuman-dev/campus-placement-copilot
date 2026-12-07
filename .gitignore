@@ -7,13 +7,31 @@ __pycache__/
 venv/
 env/
 ENV/
+.venv/
 *.egg-info/
 dist/
 build/
+.pytest_cache/
 
-# Environment
+# Node / Frontend builds
+node_modules/
+.next/
+out/
+
+# Environment & Secrets
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Vector / Local Data & Databases
+data/local_vectors.json
+endee-data/
+*.json.backup
+*.db
+*.sqlite
+*.sqlite3
 
 # IDE
 .vscode/
@@ -26,10 +44,6 @@ build/
 .DS_Store
 Thumbs.db
 
-# Data
-*.json.backup
-data/local_vectors.json
-
 # Logs
 *.log
-.venv/ 
+logs/
