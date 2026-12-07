@@ -6,10 +6,20 @@ const API_BASE_URL = window.location.port === '8000'
 // DOM Elements
 const questionInput = document.getElementById('question-input');
 const searchBtn = document.getElementById('search-btn');
+const compactQuestionInput = document.getElementById('compact-question-input');
+const compactSearchBtn = document.getElementById('compact-search-btn');
+
 const loadingEl = document.getElementById('loading');
 const errorEl = document.getElementById('error');
 const errorMessageEl = document.getElementById('error-message');
+const errorBackBtn = document.getElementById('error-back-btn');
 const initialState = document.getElementById('initial-state');
+
+const brandHomeLink = document.getElementById('brand-home-link');
+const navHomeLink = document.getElementById('nav-home-link');
+const getStartedBtn = document.getElementById('get-started-btn');
+const ctaStartBtn = document.getElementById('cta-start-btn');
+const loginBtn = document.getElementById('login-btn');
 
 const solutionWorkspace = document.getElementById('solution-workspace');
 const solutionCategory = document.getElementById('solution-category');
@@ -48,27 +58,66 @@ const newSearchBtn = document.getElementById('new-search-btn');
 let lastPlainAnswer = '';
 let lastCodeSnippet = '';
 
-// Event Listeners
-searchBtn.addEventListener('click', handleSearch);
+// Search Triggers
+searchBtn.addEventListener('click', () => handleSearch(questionInput.value));
 questionInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        handleSearch();
-    }
+    if (e.key === 'Enter') handleSearch(questionInput.value);
 });
 
-document.querySelectorAll('.example-questions li').forEach(li => {
-    li.addEventListener('click', () => {
-        questionInput.value = li.textContent.trim();
-        handleSearch();
+compactSearchBtn.addEventListener('click', () => handleSearch(compactQuestionInput.value));
+compactQuestionInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleSearch(compactQuestionInput.value);
+});
+
+// Popular search chips + Feature cards
+document.querySelectorAll('.chip, .feature-card').forEach(el => {
+    el.addEventListener('click', () => {
+        const query = el.dataset.query || el.textContent.trim();
+        questionInput.value = query;
+        handleSearch(query);
     });
 });
 
-newSearchBtn.addEventListener('click', () => {
+// Navigation & CTA buttons
+function resetToHome() {
     document.body.classList.remove('solution-mode');
     hideAll();
     initialState.classList.remove('hidden');
-    questionInput.value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     questionInput.focus();
+}
+
+function focusHeroSearch() {
+    if (document.body.classList.contains('solution-mode')) {
+        compactQuestionInput.focus();
+        return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => questionInput.focus(), 200);
+}
+
+newSearchBtn.addEventListener('click', resetToHome);
+errorBackBtn.addEventListener('click', resetToHome);
+brandHomeLink.addEventListener('click', (e) => {
+    if (document.body.classList.contains('solution-mode')) {
+        e.preventDefault();
+        resetToHome();
+    }
+});
+navHomeLink.addEventListener('click', (e) => {
+    if (document.body.classList.contains('solution-mode')) {
+        e.preventDefault();
+        resetToHome();
+    }
+});
+
+getStartedBtn.addEventListener('click', focusHeroSearch);
+ctaStartBtn.addEventListener('click', focusHeroSearch);
+loginBtn.addEventListener('click', () => {
+    loginBtn.textContent = 'Guest Mode Active';
+    setTimeout(() => {
+        loginBtn.textContent = 'Login';
+    }, 1800);
 });
 
 copySolutionBtn.addEventListener('click', () => copyTextWithFeedback(lastPlainAnswer, copySolutionBtn, 'Copy Solution'));
@@ -90,14 +139,19 @@ async function copyTextWithFeedback(text, button, defaultLabel) {
     }
 }
 
-async function handleSearch() {
-    const question = questionInput.value.trim();
+async function handleSearch(rawQuery) {
+    const question = (rawQuery || '').trim();
     if (!question) return;
+
+    questionInput.value = question;
+    compactQuestionInput.value = question;
 
     document.body.classList.add('solution-mode');
     hideAll();
     showLoading();
     searchBtn.disabled = true;
+    compactSearchBtn.disabled = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     try {
         const response = await fetch(`${API_BASE_URL}/ask`, {
@@ -125,6 +179,7 @@ async function handleSearch() {
         showError(error.message || 'Failed to fetch solution. Please try again.');
     } finally {
         searchBtn.disabled = false;
+        compactSearchBtn.disabled = false;
     }
 }
 

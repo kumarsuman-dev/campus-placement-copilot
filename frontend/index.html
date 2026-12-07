@@ -8,44 +8,213 @@
 </head>
 <body>
     <div class="page-shell">
-        <header class="top-bar">
-            <div class="container top-bar-inner">
-                <div class="brand">
-                    <h1>Campus Placement Copilot</h1>
-                    <p class="subtitle">AI-powered full-page placement preparation solutions</p>
-                </div>
+        <!-- Top Navigation Bar -->
+        <header class="navbar">
+            <div class="container navbar-inner">
+                <a href="#home" id="brand-home-link" class="brand">
+                    <span class="brand-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <strong>Campus</strong>
+                        <span>Placement Copilot</span>
+                    </span>
+                </a>
 
-                <!-- Search Bar -->
-                <div class="input-section">
-                    <div class="input-wrapper">
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="#home" id="nav-home-link" class="nav-link active">Home</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                    <a href="#about" class="nav-link">About</a>
+                </nav>
+
+                <!-- Compact Search (visible only in Solution Mode) -->
+                <div class="compact-search-wrap">
+                    <div class="compact-search-box">
                         <input
                             type="text"
-                            id="question-input"
-                            placeholder="Ask anything: e.g., How to crack Wipro NLTH, Two Pointers DSA, DBMS Normalization..."
+                            id="compact-question-input"
+                            placeholder="Ask another placement question..."
                             autocomplete="off"
                         >
-                        <button id="search-btn" class="btn-primary">Search</button>
+                        <button id="compact-search-btn" class="btn-gradient btn-compact" type="button">Search</button>
                     </div>
+                </div>
+
+                <div class="nav-actions">
+                    <button id="login-btn" class="btn-outline" type="button">Login</button>
+                    <button id="get-started-btn" class="btn-gradient" type="button">Get Started</button>
                 </div>
             </div>
         </header>
 
-        <main class="container main-content">
+        <main class="main-content">
+            <!-- Landing Front Page (Hero + Features + How It Works + CTA) -->
+            <div id="initial-state" class="landing-view">
+                <section id="home" class="hero-section">
+                    <div class="container hero-inner">
+                        <div class="hero-pill">
+                            <span class="pill-sparkle">✦</span>
+                            <span>Your AI Career Companion</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            Your AI-Powered Partner for<br>
+                            <span class="hero-title-gradient">Campus Placements</span>
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Prepare smarter, practice better, and land your dream job<br class="desktop-br">
+                            with your personal AI placement assistant.
+                        </p>
+
+                        <!-- Main Search Bar -->
+                        <div class="hero-search-outer">
+                            <div class="hero-search-inner">
+                                <span class="search-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                    </svg>
+                                </span>
+                                <input
+                                    type="text"
+                                    id="question-input"
+                                    placeholder="Search companies, interview questions, job roles..."
+                                    autocomplete="off"
+                                >
+                                <button id="search-btn" class="btn-gradient btn-hero" type="button">
+                                    Explore Opportunities <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Popular Searches -->
+                        <div class="popular-searches">
+                            <span class="popular-label">Popular searches:</span>
+                            <div class="popular-chips example-questions">
+                                <button type="button" class="chip" data-query="How to crack TCS Ninja interview?">TCS Preparation</button>
+                                <button type="button" class="chip" data-query="Top Java interview questions and answers for freshers">Java Interview Questions</button>
+                                <button type="button" class="chip" data-query="Software Engineer campus placement preparation roadmap">Software Engineer Jobs</button>
+                                <button type="button" class="chip" data-query="Common HR interview questions and best answers">HR Interview</button>
+                                <button type="button" class="chip" data-query="Explain Top DSA patterns for campus placements with examples">DSA Practice</button>
+                            </div>
+                        </div>
+
+                        <!-- 4 Feature Cards -->
+                        <div id="features" class="features-grid">
+                            <button type="button" class="feature-card" data-query="How to prepare for AI and technical interviews in campus placements?">
+                                <div class="feature-header">
+                                    <span class="feature-icon icon-purple" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                            <line x1="12" y1="19" x2="12" y2="23"/>
+                                            <line x1="8" y1="23" x2="16" y2="23"/>
+                                        </svg>
+                                    </span>
+                                    <span class="feature-badge-title">AI Interview Preparation</span>
+                                </div>
+                                <h3>AI Interview Preparation</h3>
+                                <p>Practice technical &amp; HR rounds with structured AI-generated Q&amp;A.</p>
+                            </button>
+
+                            <button type="button" class="feature-card" data-query="What is the Wipro NLTH and TCS Ninja selection process?">
+                                <div class="feature-header">
+                                    <span class="feature-icon icon-blue" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                            <path d="M9 22v-4h6v4"/>
+                                            <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+                                        </svg>
+                                    </span>
+                                    <span class="feature-badge-title">Company Preparation</span>
+                                </div>
+                                <h3>Company Preparation</h3>
+                                <p>Explore hiring rounds, syllabus, and tips for top recruiters.</p>
+                            </button>
+
+                            <button type="button" class="feature-card" data-query="Resume writing tips and ATS checklist for freshers">
+                                <div class="feature-header">
+                                    <span class="feature-icon icon-indigo" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                            <polyline points="14 2 14 8 20 8"/>
+                                            <line x1="16" y1="13" x2="8" y2="13"/>
+                                            <line x1="16" y1="17" x2="8" y2="17"/>
+                                        </svg>
+                                    </span>
+                                    <span class="feature-badge-title">Resume Analyzer</span>
+                                </div>
+                                <h3>Resume Analyzer</h3>
+                                <p>Craft ATS-friendly fresher resumes with strong project impact.</p>
+                            </button>
+
+                            <button type="button" class="feature-card" data-query="Explain Two Pointers DSA pattern with example">
+                                <div class="feature-header">
+                                    <span class="feature-icon icon-teal" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="16 18 22 12 16 6"/>
+                                            <polyline points="8 6 2 12 8 18"/>
+                                        </svg>
+                                    </span>
+                                    <span class="feature-badge-title">DSA &amp; Coding Practice</span>
+                                </div>
+                                <h3>DSA &amp; Coding Practice</h3>
+                                <p>Master coding patterns, code examples, and complexity trade-offs.</p>
+                            </button>
+                        </div>
+
+                        <!-- How It Works -->
+                        <div id="how-it-works" class="how-it-works">
+                            <h2>How It Works</h2>
+                            <div class="steps-row">
+                                <div class="step-item">
+                                    <span class="step-num">01</span>
+                                    <span class="step-label">Search Your Dream Company</span>
+                                </div>
+                                <span class="step-arrow" aria-hidden="true">→</span>
+                                <div class="step-item">
+                                    <span class="step-num">02</span>
+                                    <span class="step-label">Prepare With AI</span>
+                                </div>
+                                <span class="step-arrow" aria-hidden="true">→</span>
+                                <div class="step-item">
+                                    <span class="step-num">03</span>
+                                    <span class="step-label">Crack Your Placement</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Gradient CTA Banner -->
+                        <div class="cta-banner">
+                            <h2>Your Dream Job Starts With Preparation.</h2>
+                            <button id="cta-start-btn" class="btn-white" type="button">
+                                Start Preparing Now <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
             <!-- Loading State -->
-            <div id="loading" class="loading-state hidden">
+            <div id="loading" class="container loading-state hidden">
                 <div class="spinner"></div>
                 <p>Searching, generating, and verifying your full-page solution...</p>
             </div>
 
             <!-- Error State -->
-            <div id="error" class="error-state hidden">
+            <div id="error" class="container error-state hidden">
                 <div class="error-icon">⚠️</div>
                 <p id="error-message">Something went wrong. Please try again.</p>
+                <button id="error-back-btn" class="btn-outline btn-sm-top" type="button">Back to Home</button>
             </div>
 
             <!-- Full-Page Predefined Solution Workspace -->
-            <section id="solution-workspace" class="solution-workspace hidden">
-                <!-- Solution Header Banner -->
+            <section id="solution-workspace" class="container solution-workspace hidden">
                 <div class="solution-banner">
                     <div class="solution-banner-top">
                         <div class="solution-badges">
@@ -55,33 +224,27 @@
                         </div>
                         <div class="solution-actions">
                             <button id="copy-solution-btn" class="btn-secondary" type="button">Copy Solution</button>
-                            <button id="new-search-btn" class="btn-ghost" type="button">New Topic</button>
+                            <button id="new-search-btn" class="btn-outline" type="button">Back to Home</button>
                         </div>
                     </div>
                     <h2 id="solution-title" class="solution-title"></h2>
                     <p id="solution-asked-question" class="solution-asked-question"></p>
                 </div>
 
-                <!-- Two-Column Full-Page Grid -->
                 <div class="solution-grid">
-                    <!-- Main Solution Column -->
                     <div class="solution-main">
-                        <!-- Executive Summary -->
                         <article class="card summary-card">
                             <h3 class="card-title">Overview</h3>
                             <p id="solution-summary" class="summary-text"></p>
                         </article>
 
-                        <!-- Important Parts & Key Highlights -->
                         <article id="solution-highlights-card" class="card highlights-card hidden">
                             <h3 class="card-title">Important Parts &amp; Must-Know Highlights</h3>
                             <ul id="solution-highlights-list" class="highlights-list"></ul>
                         </article>
 
-                        <!-- Detailed Breakdown Sections -->
                         <div id="solution-sections" class="sections-stack"></div>
 
-                        <!-- Optional Code / Example Block -->
                         <article id="solution-code-card" class="card code-card hidden">
                             <div class="code-card-header">
                                 <div>
@@ -94,28 +257,23 @@
                             <p id="solution-code-explanation" class="code-explanation"></p>
                         </article>
 
-                        <!-- Predefined Question & Full Answer Section -->
                         <article id="solution-qa-card" class="card qa-card hidden">
                             <h3 class="card-title">Interview Questions &amp; Complete Answers</h3>
                             <div id="solution-qa-list" class="qa-list"></div>
                         </article>
 
-                        <!-- Common Mistakes to Avoid -->
                         <article id="solution-mistakes-card" class="card mistakes-card hidden">
                             <h3 class="card-title">Common Mistakes to Avoid</h3>
                             <ul id="solution-mistakes-list" class="mistakes-list"></ul>
                         </article>
                     </div>
 
-                    <!-- Sidebar Column -->
                     <aside class="solution-sidebar">
-                        <!-- Preparation Checklist -->
                         <article id="solution-tips-card" class="card tips-card hidden">
                             <h3 class="card-title">Preparation Checklist</h3>
                             <ul id="solution-tips-list" class="tips-list"></ul>
                         </article>
 
-                        <!-- Retrieved Knowledge Base Sources -->
                         <article id="sources-section" class="card sources-card hidden">
                             <h3 class="card-title">Knowledge Base Sources</h3>
                             <div id="sources-list" class="sources-list"></div>
@@ -123,25 +281,31 @@
                     </aside>
                 </div>
             </section>
-
-            <!-- Initial Landing State -->
-            <section id="initial-state" class="initial-state">
-                <div class="welcome-card">
-                    <h2>Welcome to Your Placement Copilot</h2>
-                    <p>Ask any placement question to get a verified, full-page structured guide with Q&amp;A powered by Gemini &amp; RAG:</p>
-                    <ul class="example-questions">
-                        <li>How to crack TCS Ninja interview?</li>
-                        <li>How to prepare for Wipro NLTH interview?</li>
-                        <li>Explain Two Pointers DSA pattern with example</li>
-                        <li>What is DBMS Normalization and its normal forms?</li>
-                        <li>Common HR interview questions and best answers</li>
-                    </ul>
-                </div>
-            </section>
         </main>
 
-        <footer>
-            <p>Powered by RAG + Vector Search + Auto-Verified Google Gemini</p>
+        <!-- Footer -->
+        <footer id="about" class="site-footer">
+            <div class="container footer-inner">
+                <div class="footer-brand">
+                    <span class="brand-icon small" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text small">
+                        <strong>Campus</strong>
+                        <span>Placement Copilot</span>
+                    </span>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#about">About Us</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#home">Back to Top</a>
+                </div>
+            </div>
         </footer>
     </div>
 
