@@ -14,9 +14,13 @@ const initialState = document.getElementById('initial-state');
 const solutionWorkspace = document.getElementById('solution-workspace');
 const solutionCategory = document.getElementById('solution-category');
 const solutionDifficulty = document.getElementById('solution-difficulty');
+const solutionVerified = document.getElementById('solution-verified');
 const solutionTitle = document.getElementById('solution-title');
 const solutionAskedQuestion = document.getElementById('solution-asked-question');
 const solutionSummary = document.getElementById('solution-summary');
+
+const solutionHighlightsCard = document.getElementById('solution-highlights-card');
+const solutionHighlightsList = document.getElementById('solution-highlights-list');
 const solutionSections = document.getElementById('solution-sections');
 
 const solutionCodeCard = document.getElementById('solution-code-card');
@@ -28,6 +32,9 @@ const copyCodeBtn = document.getElementById('copy-code-btn');
 
 const solutionQaCard = document.getElementById('solution-qa-card');
 const solutionQaList = document.getElementById('solution-qa-list');
+
+const solutionMistakesCard = document.getElementById('solution-mistakes-card');
+const solutionMistakesList = document.getElementById('solution-mistakes-list');
 
 const solutionTipsCard = document.getElementById('solution-tips-card');
 const solutionTipsList = document.getElementById('solution-tips-list');
@@ -127,10 +134,13 @@ function renderFullPageSolution(askedQuestion, structured, fallbackAnswer, sourc
         category: 'Placement Prep',
         difficulty: 'Medium',
         summary: fallbackAnswer || 'No summary available.',
+        important_highlights: [],
         sections: [],
         practice_questions: [],
+        common_mistakes: [],
         code_or_example: null,
-        preparation_tips: []
+        preparation_tips: [],
+        verification: null
     };
 
     solutionTitle.textContent = sol.title || askedQuestion;
@@ -141,15 +151,38 @@ function renderFullPageSolution(askedQuestion, structured, fallbackAnswer, sourc
     solutionDifficulty.textContent = diff;
     solutionDifficulty.className = `badge badge-difficulty ${diff.toLowerCase()}`;
 
+    if (sol.verification && sol.verification.verified) {
+        const passText = sol.verification.attempts > 1
+            ? `✓ Verified (${sol.verification.attempts} passes)`
+            : '✓ Verified';
+        solutionVerified.textContent = passText;
+        solutionVerified.title = sol.verification.note || '';
+        solutionVerified.classList.remove('hidden');
+    } else {
+        solutionVerified.classList.add('hidden');
+    }
+
     solutionSummary.textContent = sol.summary || fallbackAnswer || '';
 
+    renderListCard(sol.important_highlights || [], solutionHighlightsCard, solutionHighlightsList);
     renderSections(sol.sections || []);
     renderCodeExample(sol.code_or_example);
     renderPracticeQA(sol.practice_questions || []);
-    renderTips(sol.preparation_tips || []);
+    renderListCard(sol.common_mistakes || [], solutionMistakesCard, solutionMistakesList);
+    renderListCard(sol.preparation_tips || [], solutionTipsCard, solutionTipsList);
     renderSources(sources);
 
     solutionWorkspace.classList.remove('hidden');
+}
+
+function renderListCard(items, cardEl, listEl) {
+    if (!items || items.length === 0) {
+        cardEl.classList.add('hidden');
+        return;
+    }
+
+    listEl.innerHTML = items.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    cardEl.classList.remove('hidden');
 }
 
 function renderSections(sections) {
@@ -198,25 +231,19 @@ function renderPracticeQA(items) {
     items.forEach((qa, idx) => {
         const item = document.createElement('div');
         item.className = 'qa-item';
+        const answerText = qa.answer || qa.answer_hint || '';
+        const keyPointHtml = qa.key_point
+            ? `<div class="qa-keypoint">Key Point: ${escapeHtml(qa.key_point)}</div>`
+            : '';
+
         item.innerHTML = `
             <div class="qa-question">Q${idx + 1}. ${escapeHtml(qa.question || '')}</div>
-            <div class="qa-hint">${escapeHtml(qa.answer_hint || '')}</div>
+            <div class="qa-answer"><strong>Answer:</strong> ${escapeHtml(answerText)}</div>
+            ${keyPointHtml}
         `;
         solutionQaList.appendChild(item);
     });
     solutionQaCard.classList.remove('hidden');
-}
-
-function renderTips(tips) {
-    if (!tips || tips.length === 0) {
-        solutionTipsCard.classList.add('hidden');
-        return;
-    }
-
-    solutionTipsList.innerHTML = tips
-        .map(tip => `<li>${escapeHtml(tip)}</li>`)
-        .join('');
-    solutionTipsCard.classList.remove('hidden');
 }
 
 function renderSources(sources) {

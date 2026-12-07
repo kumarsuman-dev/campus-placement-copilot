@@ -295,6 +295,12 @@ body.solution-mode .input-wrapper {
     color: #991b1b;
 }
 
+.badge-verified {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
 .solution-title {
     font-size: 1.85rem;
     color: #0f172a;
@@ -347,6 +353,35 @@ body.solution-mode .input-wrapper {
     color: #334155;
     font-size: 1.03rem;
     line-height: 1.75;
+}
+
+/* Important Highlights */
+.highlights-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border-color: #fde68a;
+    border-left: 4px solid #d97706;
+}
+
+.highlights-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.highlights-list li {
+    position: relative;
+    padding-left: 24px;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.highlights-list li::before {
+    content: "★";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #d97706;
 }
 
 /* Structured Breakdown Cards */
@@ -443,14 +478,56 @@ body.solution-mode .input-wrapper {
 }
 
 .qa-question {
-    font-weight: 600;
+    font-weight: 700;
     color: #0f172a;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
-.qa-hint {
-    color: #475569;
-    font-size: 0.94rem;
+.qa-answer {
+    color: #334155;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 8px;
+}
+
+.qa-keypoint {
+    display: inline-block;
+    background-color: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+/* Common Mistakes */
+.mistakes-card {
+    border-left: 4px solid #dc2626;
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+    border-color: #fecaca;
+}
+
+.mistakes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mistakes-list li {
+    position: relative;
+    padding-left: 24px;
+    color: #334155;
+}
+
+.mistakes-list li::before {
+    content: "!";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: #dc2626;
+    font-weight: 800;
 }
 
 /* Sidebar Checklist & Sources */

@@ -34,7 +34,7 @@
             <!-- Loading State -->
             <div id="loading" class="loading-state hidden">
                 <div class="spinner"></div>
-                <p>Searching knowledge base and generating your full-page solution...</p>
+                <p>Searching, generating, and verifying your full-page solution...</p>
             </div>
 
             <!-- Error State -->
@@ -51,6 +51,7 @@
                         <div class="solution-badges">
                             <span id="solution-category" class="badge badge-category">Category</span>
                             <span id="solution-difficulty" class="badge badge-difficulty">Medium</span>
+                            <span id="solution-verified" class="badge badge-verified hidden">Verified</span>
                         </div>
                         <div class="solution-actions">
                             <button id="copy-solution-btn" class="btn-secondary" type="button">Copy Solution</button>
@@ -71,7 +72,13 @@
                             <p id="solution-summary" class="summary-text"></p>
                         </article>
 
-                        <!-- Breakdown Sections -->
+                        <!-- Important Parts & Key Highlights -->
+                        <article id="solution-highlights-card" class="card highlights-card hidden">
+                            <h3 class="card-title">Important Parts &amp; Must-Know Highlights</h3>
+                            <ul id="solution-highlights-list" class="highlights-list"></ul>
+                        </article>
+
+                        <!-- Detailed Breakdown Sections -->
                         <div id="solution-sections" class="sections-stack"></div>
 
                         <!-- Optional Code / Example Block -->
@@ -87,10 +94,16 @@
                             <p id="solution-code-explanation" class="code-explanation"></p>
                         </article>
 
-                        <!-- Practice / Interview Questions -->
+                        <!-- Predefined Question & Full Answer Section -->
                         <article id="solution-qa-card" class="card qa-card hidden">
-                            <h3 class="card-title">Likely Interview Questions &amp; Answer Hints</h3>
+                            <h3 class="card-title">Interview Questions &amp; Complete Answers</h3>
                             <div id="solution-qa-list" class="qa-list"></div>
+                        </article>
+
+                        <!-- Common Mistakes to Avoid -->
+                        <article id="solution-mistakes-card" class="card mistakes-card hidden">
+                            <h3 class="card-title">Common Mistakes to Avoid</h3>
+                            <ul id="solution-mistakes-list" class="mistakes-list"></ul>
                         </article>
                     </div>
 
@@ -115,7 +128,7 @@
             <section id="initial-state" class="initial-state">
                 <div class="welcome-card">
                     <h2>Welcome to Your Placement Copilot</h2>
-                    <p>Ask any placement question to get a full-page structured guide powered by Gemini &amp; RAG:</p>
+                    <p>Ask any placement question to get a verified, full-page structured guide with Q&amp;A powered by Gemini &amp; RAG:</p>
                     <ul class="example-questions">
                         <li>How to crack TCS Ninja interview?</li>
                         <li>How to prepare for Wipro NLTH interview?</li>
@@ -128,7 +141,7 @@
         </main>
 
         <footer>
-            <p>Powered by RAG + Vector Search + Google Gemini</p>
+            <p>Powered by RAG + Vector Search + Auto-Verified Google Gemini</p>
         </footer>
     </div>
 
