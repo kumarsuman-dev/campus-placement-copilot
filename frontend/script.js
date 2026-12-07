@@ -1,5 +1,7 @@
-// Configuration
-const API_BASE_URL = 'http://localhost:8000';
+// Configuration: same origin when served by FastAPI, otherwise match current host on port 8000
+const API_BASE_URL = window.location.port === '8000'
+    ? ''
+    : `${window.location.protocol}//${window.location.hostname || '127.0.0.1'}:8000`;
 
 // DOM Elements
 const questionInput = document.getElementById('question-input');

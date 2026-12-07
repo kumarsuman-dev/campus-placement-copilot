@@ -102,7 +102,7 @@ async def call_gemini(question: str, context: str, api_key: str) -> str:
     prompt = _build_prompt(question, context)
     last_error = None
 
-    async with httpx.AsyncClient(timeout=20) as http:
+    async with httpx.AsyncClient(timeout=12) as http:
         for model in models_to_try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             try:
