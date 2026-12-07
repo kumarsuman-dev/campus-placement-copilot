@@ -7,30 +7,34 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Campus Placement Copilot</h1>
-            <p class="subtitle">Ask questions about interviews, DSA, HR rounds, and resume tips</p>
-        </header>
+    <div class="page-shell">
+        <header class="top-bar">
+            <div class="container top-bar-inner">
+                <div class="brand">
+                    <h1>Campus Placement Copilot</h1>
+                    <p class="subtitle">AI-powered full-page placement preparation solutions</p>
+                </div>
 
-        <main>
-            <!-- Input Section -->
-            <div class="input-section">
-                <div class="input-wrapper">
-                    <input 
-                        type="text" 
-                        id="question-input" 
-                        placeholder="e.g., How to prepare for TCS interview?"
-                        autocomplete="off"
-                    >
-                    <button id="search-btn" class="btn-primary">Search</button>
+                <!-- Search Bar -->
+                <div class="input-section">
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="question-input"
+                            placeholder="Ask anything: e.g., How to crack Wipro NLTH, Two Pointers DSA, DBMS Normalization..."
+                            autocomplete="off"
+                        >
+                        <button id="search-btn" class="btn-primary">Search</button>
+                    </div>
                 </div>
             </div>
+        </header>
 
+        <main class="container main-content">
             <!-- Loading State -->
             <div id="loading" class="loading-state hidden">
                 <div class="spinner"></div>
-                <p>Finding relevant information...</p>
+                <p>Searching knowledge base and generating your full-page solution...</p>
             </div>
 
             <!-- Error State -->
@@ -39,36 +43,92 @@
                 <p id="error-message">Something went wrong. Please try again.</p>
             </div>
 
-            <!-- Answer Section -->
-            <div id="answer-section" class="answer-section hidden">
-                <h2>Answer</h2>
-                <div id="answer-content" class="answer-content"></div>
-            </div>
+            <!-- Full-Page Predefined Solution Workspace -->
+            <section id="solution-workspace" class="solution-workspace hidden">
+                <!-- Solution Header Banner -->
+                <div class="solution-banner">
+                    <div class="solution-banner-top">
+                        <div class="solution-badges">
+                            <span id="solution-category" class="badge badge-category">Category</span>
+                            <span id="solution-difficulty" class="badge badge-difficulty">Medium</span>
+                        </div>
+                        <div class="solution-actions">
+                            <button id="copy-solution-btn" class="btn-secondary" type="button">Copy Solution</button>
+                            <button id="new-search-btn" class="btn-ghost" type="button">New Topic</button>
+                        </div>
+                    </div>
+                    <h2 id="solution-title" class="solution-title"></h2>
+                    <p id="solution-asked-question" class="solution-asked-question"></p>
+                </div>
 
-            <!-- Sources Section -->
-            <div id="sources-section" class="sources-section hidden">
-                <h2>Retrieved Sources</h2>
-                <div id="sources-list" class="sources-list"></div>
-            </div>
+                <!-- Two-Column Full-Page Grid -->
+                <div class="solution-grid">
+                    <!-- Main Solution Column -->
+                    <div class="solution-main">
+                        <!-- Executive Summary -->
+                        <article class="card summary-card">
+                            <h3 class="card-title">Overview</h3>
+                            <p id="solution-summary" class="summary-text"></p>
+                        </article>
 
-            <!-- Initial State -->
-            <div id="initial-state" class="initial-state">
+                        <!-- Breakdown Sections -->
+                        <div id="solution-sections" class="sections-stack"></div>
+
+                        <!-- Optional Code / Example Block -->
+                        <article id="solution-code-card" class="card code-card hidden">
+                            <div class="code-card-header">
+                                <div>
+                                    <h3 id="solution-code-title" class="card-title">Example</h3>
+                                    <span id="solution-code-lang" class="code-lang-tag">code</span>
+                                </div>
+                                <button id="copy-code-btn" class="btn-secondary btn-sm" type="button">Copy Code</button>
+                            </div>
+                            <pre class="code-pre"><code id="solution-code-snippet"></code></pre>
+                            <p id="solution-code-explanation" class="code-explanation"></p>
+                        </article>
+
+                        <!-- Practice / Interview Questions -->
+                        <article id="solution-qa-card" class="card qa-card hidden">
+                            <h3 class="card-title">Likely Interview Questions &amp; Answer Hints</h3>
+                            <div id="solution-qa-list" class="qa-list"></div>
+                        </article>
+                    </div>
+
+                    <!-- Sidebar Column -->
+                    <aside class="solution-sidebar">
+                        <!-- Preparation Checklist -->
+                        <article id="solution-tips-card" class="card tips-card hidden">
+                            <h3 class="card-title">Preparation Checklist</h3>
+                            <ul id="solution-tips-list" class="tips-list"></ul>
+                        </article>
+
+                        <!-- Retrieved Knowledge Base Sources -->
+                        <article id="sources-section" class="card sources-card hidden">
+                            <h3 class="card-title">Knowledge Base Sources</h3>
+                            <div id="sources-list" class="sources-list"></div>
+                        </article>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Initial Landing State -->
+            <section id="initial-state" class="initial-state">
                 <div class="welcome-card">
-                    <h2>👋 Welcome!</h2>
-                    <p>I can help you with placement preparation. Try asking:</p>
+                    <h2>Welcome to Your Placement Copilot</h2>
+                    <p>Ask any placement question to get a full-page structured guide powered by Gemini &amp; RAG:</p>
                     <ul class="example-questions">
                         <li>How to crack TCS Ninja interview?</li>
-                        <li>What are important DSA patterns?</li>
-                        <li>Common HR interview questions?</li>
-                        <li>Tips for writing a good resume?</li>
-                        <li>Infosys interview experience?</li>
+                        <li>How to prepare for Wipro NLTH interview?</li>
+                        <li>Explain Two Pointers DSA pattern with example</li>
+                        <li>What is DBMS Normalization and its normal forms?</li>
+                        <li>Common HR interview questions and best answers</li>
                     </ul>
                 </div>
-            </div>
+            </section>
         </main>
 
         <footer>
-            <p>Powered by RAG + Endee Vector Database</p>
+            <p>Powered by RAG + Vector Search + Google Gemini</p>
         </footer>
     </div>
 

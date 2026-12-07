@@ -9,7 +9,7 @@ import os
 import traceback
 from dotenv import load_dotenv
 
-from backend.search import search_documents, ask_question
+from backend.search import StructuredSolution, search_documents, ask_question
 from backend.ingest import ingest_data
 
 load_dotenv()
@@ -61,6 +61,7 @@ class AskRequest(BaseModel):
 class AskResponse(BaseModel):
     question: str
     answer: str
+    structured_answer: StructuredSolution
     sources: List[Dict[str, Any]]
 
 # Routes
@@ -89,8 +90,13 @@ async def search(request: SearchRequest):
 @app.post("/ask", response_model=AskResponse)
 async def ask(request: AskRequest):
     try:
-        answer, sources = await ask_question(request.question, request.top_k)
-        return AskResponse(question=request.question, answer=answer, sources=sources)
+        answer, structured_answer, sources = await ask_question(request.question, request.top_k)
+        return AskResponse(
+            question=request.question,
+            answer=answer,
+            structured_answer=structured_answer,
+            sources=sources,
+        )
     except Exception as e:
         # Print traceback for debugging
         print("=" * 80)

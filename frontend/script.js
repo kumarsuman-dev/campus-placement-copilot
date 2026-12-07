@@ -9,11 +9,37 @@ const searchBtn = document.getElementById('search-btn');
 const loadingEl = document.getElementById('loading');
 const errorEl = document.getElementById('error');
 const errorMessageEl = document.getElementById('error-message');
-const answerSection = document.getElementById('answer-section');
-const answerContent = document.getElementById('answer-content');
+const initialState = document.getElementById('initial-state');
+
+const solutionWorkspace = document.getElementById('solution-workspace');
+const solutionCategory = document.getElementById('solution-category');
+const solutionDifficulty = document.getElementById('solution-difficulty');
+const solutionTitle = document.getElementById('solution-title');
+const solutionAskedQuestion = document.getElementById('solution-asked-question');
+const solutionSummary = document.getElementById('solution-summary');
+const solutionSections = document.getElementById('solution-sections');
+
+const solutionCodeCard = document.getElementById('solution-code-card');
+const solutionCodeTitle = document.getElementById('solution-code-title');
+const solutionCodeLang = document.getElementById('solution-code-lang');
+const solutionCodeSnippet = document.getElementById('solution-code-snippet');
+const solutionCodeExplanation = document.getElementById('solution-code-explanation');
+const copyCodeBtn = document.getElementById('copy-code-btn');
+
+const solutionQaCard = document.getElementById('solution-qa-card');
+const solutionQaList = document.getElementById('solution-qa-list');
+
+const solutionTipsCard = document.getElementById('solution-tips-card');
+const solutionTipsList = document.getElementById('solution-tips-list');
+
 const sourcesSection = document.getElementById('sources-section');
 const sourcesList = document.getElementById('sources-list');
-const initialState = document.getElementById('initial-state');
+
+const copySolutionBtn = document.getElementById('copy-solution-btn');
+const newSearchBtn = document.getElementById('new-search-btn');
+
+let lastPlainAnswer = '';
+let lastCodeSnippet = '';
 
 // Event Listeners
 searchBtn.addEventListener('click', handleSearch);
@@ -23,26 +49,50 @@ questionInput.addEventListener('keypress', (e) => {
     }
 });
 
-// Allow clicking example questions
 document.querySelectorAll('.example-questions li').forEach(li => {
     li.addEventListener('click', () => {
-        questionInput.value = li.textContent;
+        questionInput.value = li.textContent.trim();
         handleSearch();
     });
 });
 
+newSearchBtn.addEventListener('click', () => {
+    document.body.classList.remove('solution-mode');
+    hideAll();
+    initialState.classList.remove('hidden');
+    questionInput.value = '';
+    questionInput.focus();
+});
+
+copySolutionBtn.addEventListener('click', () => copyTextWithFeedback(lastPlainAnswer, copySolutionBtn, 'Copy Solution'));
+copyCodeBtn.addEventListener('click', () => copyTextWithFeedback(lastCodeSnippet, copyCodeBtn, 'Copy Code'));
+
+async function copyTextWithFeedback(text, button, defaultLabel) {
+    if (!text) return;
+    try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+            button.textContent = defaultLabel;
+        }, 1600);
+    } catch {
+        button.textContent = 'Copy failed';
+        setTimeout(() => {
+            button.textContent = defaultLabel;
+        }, 1600);
+    }
+}
+
 async function handleSearch() {
     const question = questionInput.value.trim();
-    
     if (!question) return;
-    
-    // Reset states
+
+    document.body.classList.add('solution-mode');
     hideAll();
     showLoading();
     searchBtn.disabled = true;
-    
+
     try {
-        // Call /ask endpoint
         const response = await fetch(`${API_BASE_URL}/ask`, {
             method: 'POST',
             headers: {
@@ -53,81 +103,159 @@ async function handleSearch() {
                 top_k: 5
             })
         });
-        
-        if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
-        }
-        
+
         const data = await response.json();
-        
-        // Display answer and sources
-        displayAnswer(data.answer);
-        displaySources(data.sources);
-        
+        if (!response.ok) {
+            throw new Error(data.error || data.detail || `HTTP error! status: ${response.status}`);
+        }
+
+        lastPlainAnswer = data.answer || '';
+        renderFullPageSolution(question, data.structured_answer, data.answer, data.sources || []);
         hideLoading();
-        
     } catch (error) {
         console.error('Error:', error);
         hideLoading();
-        showError(error.message || 'Failed to get answer. Please try again.');
+        showError(error.message || 'Failed to fetch solution. Please try again.');
     } finally {
         searchBtn.disabled = false;
-        questionInput.focus();
     }
 }
 
-function displayAnswer(answer) {
-    answerContent.textContent = answer;
-    answerSection.classList.remove('hidden');
+function renderFullPageSolution(askedQuestion, structured, fallbackAnswer, sources) {
+    const sol = structured || {
+        title: askedQuestion,
+        category: 'Placement Prep',
+        difficulty: 'Medium',
+        summary: fallbackAnswer || 'No summary available.',
+        sections: [],
+        practice_questions: [],
+        code_or_example: null,
+        preparation_tips: []
+    };
+
+    solutionTitle.textContent = sol.title || askedQuestion;
+    solutionAskedQuestion.textContent = `Asked: "${askedQuestion}"`;
+    solutionCategory.textContent = sol.category || 'Placement Prep';
+
+    const diff = (sol.difficulty || 'Medium').trim();
+    solutionDifficulty.textContent = diff;
+    solutionDifficulty.className = `badge badge-difficulty ${diff.toLowerCase()}`;
+
+    solutionSummary.textContent = sol.summary || fallbackAnswer || '';
+
+    renderSections(sol.sections || []);
+    renderCodeExample(sol.code_or_example);
+    renderPracticeQA(sol.practice_questions || []);
+    renderTips(sol.preparation_tips || []);
+    renderSources(sources);
+
+    solutionWorkspace.classList.remove('hidden');
 }
 
-function displaySources(sources) {
-    if (!sources || sources.length === 0) {
+function renderSections(sections) {
+    solutionSections.innerHTML = '';
+    sections.forEach((sec, idx) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const pointsHtml = (sec.points || [])
+            .map(pt => `<li>${escapeHtml(pt)}</li>`)
+            .join('');
+
+        card.innerHTML = `
+            <div class="section-card-header">
+                <span class="section-step-num">${idx + 1}</span>
+                <h3 class="card-title">${escapeHtml(sec.heading || `Section ${idx + 1}`)}</h3>
+            </div>
+            <ul class="section-points">${pointsHtml}</ul>
+        `;
+        solutionSections.appendChild(card);
+    });
+}
+
+function renderCodeExample(example) {
+    if (!example || !example.snippet) {
+        lastCodeSnippet = '';
+        solutionCodeCard.classList.add('hidden');
         return;
     }
-    
+
+    lastCodeSnippet = example.snippet;
+    solutionCodeTitle.textContent = example.title || 'Example';
+    solutionCodeLang.textContent = example.language || 'text';
+    solutionCodeSnippet.textContent = example.snippet;
+    solutionCodeExplanation.textContent = example.explanation || '';
+    solutionCodeCard.classList.remove('hidden');
+}
+
+function renderPracticeQA(items) {
+    if (!items || items.length === 0) {
+        solutionQaCard.classList.add('hidden');
+        return;
+    }
+
+    solutionQaList.innerHTML = '';
+    items.forEach((qa, idx) => {
+        const item = document.createElement('div');
+        item.className = 'qa-item';
+        item.innerHTML = `
+            <div class="qa-question">Q${idx + 1}. ${escapeHtml(qa.question || '')}</div>
+            <div class="qa-hint">${escapeHtml(qa.answer_hint || '')}</div>
+        `;
+        solutionQaList.appendChild(item);
+    });
+    solutionQaCard.classList.remove('hidden');
+}
+
+function renderTips(tips) {
+    if (!tips || tips.length === 0) {
+        solutionTipsCard.classList.add('hidden');
+        return;
+    }
+
+    solutionTipsList.innerHTML = tips
+        .map(tip => `<li>${escapeHtml(tip)}</li>`)
+        .join('');
+    solutionTipsCard.classList.remove('hidden');
+}
+
+function renderSources(sources) {
+    if (!sources || sources.length === 0) {
+        sourcesSection.classList.add('hidden');
+        return;
+    }
+
     sourcesList.innerHTML = '';
-    
-    sources.forEach((source, index) => {
+    sources.forEach((source) => {
         const card = document.createElement('div');
         card.className = 'source-card';
-        
-        // Create metadata tags
         const metaHtml = createMetaTags(source.metadata || {});
         const content = source.text || 'No content available';
-        
+
         card.innerHTML = `
             ${metaHtml}
             <div class="source-content">${escapeHtml(content)}</div>
         `;
-        
         sourcesList.appendChild(card);
     });
-    
     sourcesSection.classList.remove('hidden');
 }
 
 function createMetaTags(metadata) {
     const tags = [];
-    
-    // Add relevant metadata as tags
     if (metadata.category) tags.push(metadata.category);
     if (metadata.company) tags.push(metadata.company);
     if (metadata.topic) tags.push(metadata.topic);
     if (metadata.difficulty) tags.push(metadata.difficulty);
-    
-    if (tags.length === 0) {
-        return '';
-    }
-    
+
+    if (tags.length === 0) return '';
     const tagsHtml = tags.map(tag => `<span class="source-tag">${escapeHtml(tag)}</span>`).join('');
     return `<div class="source-meta">${tagsHtml}</div>`;
 }
 
 function escapeHtml(text) {
     const div = document.createElement('div');
-    div.textContent = text;
+    div.textContent = String(text ?? '');
     return div.innerHTML;
 }
 
@@ -145,12 +273,10 @@ function showError(message) {
 }
 
 function hideAll() {
-    answerSection.classList.add('hidden');
-    sourcesSection.classList.add('hidden');
+    solutionWorkspace.classList.add('hidden');
     errorEl.classList.add('hidden');
     loadingEl.classList.add('hidden');
     initialState.classList.add('hidden');
 }
 
-// Focus input on load
 questionInput.focus();
