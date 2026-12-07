@@ -6,8 +6,15 @@ from backend.ingest import generate_embedding, search_endee
 
 load_dotenv()
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
-DEFAULT_GROQ_MODEL = "llama-3.1-8b-instant"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash"
+GEMINI_FALLBACK_MODELS = [
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemma-4-31b-it",
+]
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
 
 
 async def search_documents(query: str, top_k: int = 5) -> List[Dict]:
@@ -89,41 +96,50 @@ async def generate_answer(question: str, context: str) -> str:
 
 
 async def call_gemini(question: str, context: str, api_key: str) -> str:
-    """Call Google Gemini API generateContent endpoint."""
-    model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    """Call Google Gemini API generateContent endpoint with automatic model fallback."""
+    configured = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    models_to_try = [configured] + [m for m in GEMINI_FALLBACK_MODELS if m != configured]
     prompt = _build_prompt(question, context)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    last_error = None
 
-    try:
-        async with httpx.AsyncClient(timeout=30) as http:
-            response = await http.post(
-                url,
-                headers={
-                    "Content-Type": "application/json",
-                    "x-goog-api-key": api_key,
-                },
-                json={
-                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                    "generationConfig": {
-                        "temperature": 0.4,
-                        "maxOutputTokens": 1024,
+    async with httpx.AsyncClient(timeout=20) as http:
+        for model in models_to_try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            try:
+                response = await http.post(
+                    url,
+                    headers={
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": api_key,
                     },
-                },
-            )
-            response.raise_for_status()
-            data = response.json()
-            candidates = data.get("candidates", [])
-            if candidates:
-                parts = candidates[0].get("content", {}).get("parts", [])
-                text = "".join(p.get("text", "") for p in parts).strip()
-                if text:
-                    return text
-            raise ValueError(f"Empty Gemini response: {data}")
-    except Exception as e:
-        print(f"✗ Gemini API error: {e}")
-        if context:
-            return f"Based on the retrieved information:\n\n{context}"
-        return f"Unable to reach Gemini API right now ({e})."
+                    json={
+                        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                        "generationConfig": {
+                            "temperature": 0.4,
+                            "maxOutputTokens": 1024,
+                        },
+                    },
+                )
+                response.raise_for_status()
+                data = response.json()
+                candidates = data.get("candidates", [])
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    text = "".join(p.get("text", "") for p in parts).strip()
+                    if text:
+                        print(f"✓ Gemini ({model}) generated answer")
+                        return text
+                last_error = ValueError(f"Empty Gemini response from {model}")
+            except Exception as e:
+                last_error = e
+                print(f"✗ Gemini ({model}) error: {e}")
+
+    groq_key = os.getenv("GROQ_API_KEY", "").strip()
+    if groq_key:
+        return await call_groq(question, context, groq_key)
+    if context:
+        return f"Based on the retrieved information:\n\n{context}"
+    return f"Unable to reach Gemini API right now ({last_error})."
 
 
 async def call_groq(question: str, context: str, api_key: str) -> str:

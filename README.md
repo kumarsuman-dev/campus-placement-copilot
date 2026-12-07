@@ -58,7 +58,7 @@ Answer + Sources → Student
 |---|---|
 | Vector Database | **Endee** (Docker, HNSW index) |
 | Embeddings | SentenceTransformers `all-MiniLM-L6-v2` |
-| LLM | Google Gemini `gemini-2.5-flash` |
+| LLM | Google Gemini `gemini-3.5-flash` |
 | Backend | FastAPI + Python |
 | Frontend | Vanilla HTML, CSS, JavaScript |
 | Deployment | Docker + Uvicorn |
@@ -131,7 +131,7 @@ pip install -r requirements.txt
 Create `.env` file:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash
 MODEL_NAME=all-MiniLM-L6-v2
 ENDEE_MODE=local
 ```
