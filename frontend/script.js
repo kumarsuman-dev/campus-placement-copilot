@@ -17,9 +17,7 @@ const initialState = document.getElementById('initial-state');
 
 const brandHomeLink = document.getElementById('brand-home-link');
 const navHomeLink = document.getElementById('nav-home-link');
-const getStartedBtn = document.getElementById('get-started-btn');
 const ctaStartBtn = document.getElementById('cta-start-btn');
-const loginBtn = document.getElementById('login-btn');
 
 const solutionWorkspace = document.getElementById('solution-workspace');
 const solutionCategory = document.getElementById('solution-category');
@@ -48,9 +46,6 @@ const solutionMistakesList = document.getElementById('solution-mistakes-list');
 
 const solutionTipsCard = document.getElementById('solution-tips-card');
 const solutionTipsList = document.getElementById('solution-tips-list');
-
-const sourcesSection = document.getElementById('sources-section');
-const sourcesList = document.getElementById('sources-list');
 
 const copySolutionBtn = document.getElementById('copy-solution-btn');
 const newSearchBtn = document.getElementById('new-search-btn');
@@ -111,14 +106,7 @@ navHomeLink.addEventListener('click', (e) => {
     }
 });
 
-getStartedBtn.addEventListener('click', focusHeroSearch);
 ctaStartBtn.addEventListener('click', focusHeroSearch);
-loginBtn.addEventListener('click', () => {
-    loginBtn.textContent = 'Guest Mode Active';
-    setTimeout(() => {
-        loginBtn.textContent = 'Login';
-    }, 1800);
-});
 
 copySolutionBtn.addEventListener('click', () => copyTextWithFeedback(lastPlainAnswer, copySolutionBtn, 'Copy Solution'));
 copyCodeBtn.addEventListener('click', () => copyTextWithFeedback(lastCodeSnippet, copyCodeBtn, 'Copy Code'));
@@ -171,7 +159,7 @@ async function handleSearch(rawQuery) {
         }
 
         lastPlainAnswer = data.answer || '';
-        renderFullPageSolution(question, data.structured_answer, data.answer, data.sources || []);
+        renderFullPageSolution(question, data.structured_answer, data.answer);
         hideLoading();
     } catch (error) {
         console.error('Error:', error);
@@ -183,7 +171,7 @@ async function handleSearch(rawQuery) {
     }
 }
 
-function renderFullPageSolution(askedQuestion, structured, fallbackAnswer, sources) {
+function renderFullPageSolution(askedQuestion, structured, fallbackAnswer) {
     const sol = structured || {
         title: askedQuestion,
         category: 'Placement Prep',
@@ -225,7 +213,6 @@ function renderFullPageSolution(askedQuestion, structured, fallbackAnswer, sourc
     renderPracticeQA(sol.practice_questions || []);
     renderListCard(sol.common_mistakes || [], solutionMistakesCard, solutionMistakesList);
     renderListCard(sol.preparation_tips || [], solutionTipsCard, solutionTipsList);
-    renderSources(sources);
 
     solutionWorkspace.classList.remove('hidden');
 }
@@ -299,40 +286,6 @@ function renderPracticeQA(items) {
         solutionQaList.appendChild(item);
     });
     solutionQaCard.classList.remove('hidden');
-}
-
-function renderSources(sources) {
-    if (!sources || sources.length === 0) {
-        sourcesSection.classList.add('hidden');
-        return;
-    }
-
-    sourcesList.innerHTML = '';
-    sources.forEach((source) => {
-        const card = document.createElement('div');
-        card.className = 'source-card';
-        const metaHtml = createMetaTags(source.metadata || {});
-        const content = source.text || 'No content available';
-
-        card.innerHTML = `
-            ${metaHtml}
-            <div class="source-content">${escapeHtml(content)}</div>
-        `;
-        sourcesList.appendChild(card);
-    });
-    sourcesSection.classList.remove('hidden');
-}
-
-function createMetaTags(metadata) {
-    const tags = [];
-    if (metadata.category) tags.push(metadata.category);
-    if (metadata.company) tags.push(metadata.company);
-    if (metadata.topic) tags.push(metadata.topic);
-    if (metadata.difficulty) tags.push(metadata.difficulty);
-
-    if (tags.length === 0) return '';
-    const tagsHtml = tags.map(tag => `<span class="source-tag">${escapeHtml(tag)}</span>`).join('');
-    return `<div class="source-meta">${tagsHtml}</div>`;
 }
 
 function escapeHtml(text) {
