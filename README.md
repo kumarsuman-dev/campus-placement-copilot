@@ -20,6 +20,8 @@ The system retrieves the most relevant information from a vector database and ge
 ---
 
 ## 🏗️ System Design
+
+```text
 Student Query
 │
 ▼
@@ -46,6 +48,7 @@ generates final answer
 │
 ▼
 Answer + Sources → Student
+```
 
 ---
 
@@ -156,19 +159,26 @@ http://localhost:3000
 ---
 
 ## 📁 Project Structure
+
+```text
 campus-placement-copilot/
-├── app.py                 # FastAPI entry point
+├── app.py                   # FastAPI entry point
 ├── backend/
-│   ├── ingest.py          # Data ingestion + Endee upsert
-│   └── search.py          # Semantic search + Groq LLM
+│   ├── ingest.py            # Data ingestion + Endee / local vector upsert
+│   └── search.py            # Semantic search + Groq LLM
 ├── frontend/
-│   ├── index.html         # UI
-│   ├── script.js          # API calls
-│   └── style.css          # Styling
+│   ├── index.html           # UI
+│   ├── script.js            # API calls
+│   └── style.css            # Styling
 ├── data/
-│   └── placement_data.json # Placement knowledge base
+│   └── placement_data.json  # Placement knowledge base
+├── scripts/
+│   ├── ingest_data.py       # CLI ingestion script
+│   └── quick_ingest.py      # Quick index setup + ingestion
+├── .env.example             # Sample environment variables
 ├── requirements.txt
 └── README.md
+```
 
 ---
 
